@@ -252,7 +252,7 @@ two-tower-recsys/
 
 ---
 
-## Interview Talking Points
+## Engineering Decisions & Design Trade-offs
 
 - **Why strict chronological splitting matters**: Random splits leak future user behavior and popularity trends into training. Leave-last-k-out per user sorted by `(timestamp, item_id)` with train-only scalers, Bayesian-smoothed ratings, and user genre profiles mirrors production serving.
 - **How Two-Tower solves cold start**: Traditional collaborative filtering (SVD/ALS) assigns zero factors to unseen items (`0.0069` Cold-Start R@20 here). By combining ID embeddings with content metadata and applying **15% item ID dropout to `<UNK>`** during InfoNCE training, the item tower produces strong embeddings for brand-new items from metadata alone (`0.1562` Cold-Start R@20).
