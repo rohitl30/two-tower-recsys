@@ -1,0 +1,52 @@
+seed: 42
+dataset:
+  prefer_movielens: true
+  data_dir: data/raw
+  min_user_interactions: 5
+  val_k: 1
+  test_k: 2
+  cold_start_max_train_item_count: 15
+  positive_rating_threshold: 1  # MovieLens: keep implicit >=1 (or >=3 if desired); >=1 uses all ratings as implicit feedback, documented clearly.
+  synthetic_fallback:
+    n_users: 1000
+    n_items: 1600
+    n_interactions: 95000
+    n_categories: 16
+    cold_start_item_fraction: 0.12
+
+models:
+  svd:
+    n_components: 64
+  two_tower:
+    embedding_dim: 64
+    hidden_dim: 128
+    dropout: 0.15
+    temperature: 0.07
+    learning_rate: 0.0025
+    weight_decay: 0.0001
+    batch_size: 256
+    max_epochs: 28
+    early_stopping_patience: 6
+    val_eval_every: 1
+    eval_k: 20
+  index:
+    prefer_faiss: true
+    nlist: 32
+    nprobe: 8
+  reranker:
+    prefer_lightgbm: true
+    candidate_pool_size: 100
+    val_neg_per_pos: 25
+    max_train_users: 943
+    n_estimators: 220
+    learning_rate: 0.05
+    max_depth: 6
+    num_leaves: 31
+
+evaluation:
+  ks: [10, 20]
+  primary_k: 10
+  latency_sample_users: 200
+  results_dir: results
+  charts_dir: docs/assets
+  artifacts_dir: artifacts

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Raw data & heavy trained artifacts (keep benchmark metrics & charts tracked)
+data/raw/
+data/processed/
+artifacts/
+
+# Local OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
